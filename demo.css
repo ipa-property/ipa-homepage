@@ -315,3 +315,26 @@
   .type, .card, .post { border-radius: 16px; }
   .testi { border-radius: 16px; margin: 0; }
 }
+
+/* ===== Full-width sticky menu bar ===== */
+:root { --nav-h: 72px; }
+html { scroll-padding-top: var(--nav-h); }
+.nav, .nav.is-compact, .nav.is-open { position: sticky; top: 0; left: 0; right: 0; max-width: none; margin: 0; border-radius: 0; background: rgba(255,255,255,.94); border-bottom: 1px solid rgba(27,36,51,.08); }
+.nav.is-hidden { transform: none; }
+.nav.is-open { background: var(--white); box-shadow: 0 30px 60px -30px rgba(4,12,26,.35); }
+.nav__bar, .mega { max-width: calc(1120px + 2 * var(--gutter)); margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
+.nav__bar { padding-top: 0; padding-bottom: 0; }
+.nav__links { gap: 36px; }
+.nav__link { font-size: 15px; }
+.mega--cols .mega__col:first-child { padding-left: 0; }
+.mega--feature { padding-top: 24px; padding-bottom: 40px; }
+.nav.is-open .nav__panels { border-top: 1px solid rgba(27,36,51,.08); }
+.hero { min-height: max(calc(100vh - var(--nav-h)), 680px); height: 980px; }
+.hero__inner { padding-top: 200px; }
+@media (max-width: 720px) {
+  :root { --nav-h: 64px; }
+  .nav__bar { padding-left: var(--gutter); padding-right: 12px; }
+  .mega { padding: 8px var(--gutter) 24px; }
+  .nav.is-open .nav__panels { max-height: calc(100vh - var(--nav-h)); }
+  .hero__inner { padding-top: 110px; }
+}
