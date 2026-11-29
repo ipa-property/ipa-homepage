@@ -63,6 +63,33 @@
   window.addEventListener("resize", syncTypes);
   syncTypes();
 
+  /* ===== Language switcher ===== */
+  const lang = document.querySelector(".lang");
+  const langBtn = lang.querySelector(".lang__btn");
+  const setLangOpen = (open) => {
+    lang.classList.toggle("is-open", open);
+    langBtn.setAttribute("aria-expanded", open);
+  };
+  langBtn.addEventListener("click", (e) => { e.stopPropagation(); setLangOpen(!lang.classList.contains("is-open")); });
+  lang.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => {
+    lang.querySelectorAll("[data-lang]").forEach((o) => o.setAttribute("aria-checked", o === b));
+    lang.querySelector(".lang__code").textContent = b.dataset.code;
+    document.documentElement.lang = b.dataset.lang;
+    setLangOpen(false);
+  }));
+  document.addEventListener("click", (e) => !lang.contains(e.target) && setLangOpen(false));
+  document.addEventListener("keydown", (e) => e.key === "Escape" && setLangOpen(false));
+
+  /* ===== Hero search: tabs + quick filters ===== */
+  const finder = document.querySelector(".finder");
+  const finderInput = finder.querySelector("input[name=q]");
+  finder.querySelectorAll("[role=tab]").forEach((t, _, tabs) => t.addEventListener("click", () => {
+    tabs.forEach((o) => o.setAttribute("aria-selected", o === t));
+    finderInput.placeholder = t.dataset.ph;
+  }));
+  finder.querySelectorAll(".finder__chip").forEach((c) => c.addEventListener("click", () =>
+    c.setAttribute("aria-pressed", c.getAttribute("aria-pressed") !== "true")));
+
   /* ===== Reveal the new sections (same effect as the rest of the page) ===== */
   const io = new IntersectionObserver((entries) => entries.forEach((e) => {
     if (!e.isIntersecting) return;

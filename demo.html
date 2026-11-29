@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://api.fontshare.com">
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
   <link rel="stylesheet" href="styles.css?v=4">
-  <link rel="stylesheet" href="demo.css?v=21">
+  <link rel="stylesheet" href="demo.css?v=25">
   <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -25,7 +25,26 @@
       <button class="nav__link" data-menu="guides" aria-expanded="false">Guides &amp; news</button>
     </nav>
 
-    <a href="#contact" class="nav__cta">Talk to agent</a>
+    <div class="nav__actions">
+      <div class="lang">
+        <button class="lang__btn" aria-haspopup="menu" aria-expanded="false" aria-label="Choose language">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
+          <span class="lang__code">EN</span>
+          <svg class="lang__caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <ul class="lang__menu" role="menu">
+          <li><button role="menuitemradio" aria-checked="true" data-lang="en" data-code="EN" lang="en">English<span>EN</span></button></li>
+          <li><button role="menuitemradio" aria-checked="false" data-lang="es" data-code="ES" lang="es">Español<span>ES</span></button></li>
+          <li><button role="menuitemradio" aria-checked="false" data-lang="pt" data-code="PT" lang="pt">Português<span>PT</span></button></li>
+          <li><button role="menuitemradio" aria-checked="false" data-lang="fr" data-code="FR" lang="fr">Français<span>FR</span></button></li>
+          <li><button role="menuitemradio" aria-checked="false" data-lang="de" data-code="DE" lang="de">Deutsch<span>DE</span></button></li>
+          <li><button role="menuitemradio" aria-checked="false" data-lang="ar" data-code="AR" lang="ar">العربية<span>AR</span></button></li>
+          <li><button role="menuitemradio" aria-checked="false" data-lang="zh" data-code="ZH" lang="zh">中文<span>ZH</span></button></li>
+          <li><button role="menuitemradio" aria-checked="false" data-lang="ru" data-code="RU" lang="ru">Русский<span>RU</span></button></li>
+        </ul>
+      </div>
+      <a href="#contact" class="nav__cta">Talk to agent</a>
+    </div>
     <button class="nav__burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
   </div>
 
@@ -87,32 +106,48 @@
       <p>Villas, apartments and investment homes abroad, with new-listing alerts and expert help from search to keys.</p>
     </div>
 
-    <form class="search" id="search">
-      <div class="search__fields">
-        <label class="search__field">
-          <span>Location</span>
-          <select name="location">
-            <option value="">Any location</option>
-            <optgroup label="Europe"><option>Bulgaria</option><option>Croatia</option><option>Cyprus</option><option>Georgia</option><option>Greece</option><option>Montenegro</option><option>Spain</option><option>Turkey</option><option>United Kingdom</option></optgroup>
-            <optgroup label="Middle East &amp; Africa"><option>Egypt</option><option>Oman</option><option>Qatar</option><option>UAE</option></optgroup>
-            <optgroup label="Asia &amp; Pacific"><option>Indonesia</option><option>Cambodia</option><option>Maldives</option><option>New Zealand</option><option>Philippines</option><option>Thailand</option></optgroup>
-            <optgroup label="Americas"><option>Florida</option><option>Mexico</option></optgroup>
-          </select>
-        </label>
-        <label class="search__field">
-          <span>Type</span>
-          <select name="type">
-            <option value="">Any type</option><option>Villa</option><option>Apartment</option><option>Penthouse</option><option>Hotel</option><option>Branded residence</option><option>Land &amp; development</option>
-          </select>
-        </label>
-        <label class="search__field">
-          <span>Price</span>
-          <select name="price">
-            <option value="">Any price</option><option>Up to $150,000</option><option>$150,000 – $300,000</option><option>$300,000 – $600,000</option><option>$600,000 – $1,000,000</option><option>$1,000,000+</option>
-          </select>
-        </label>
+    <form class="finder" id="search" role="search">
+      <div class="finder__tabs" role="tablist" aria-label="Search for">
+        <button type="button" role="tab" aria-selected="true" data-ph="City, area or development">Buy</button>
+        <button type="button" role="tab" aria-selected="false" data-ph="Development or developer name">New developments</button>
+        <button type="button" role="tab" aria-selected="false" data-ph="Market, yield or project">Invest</button>
       </div>
-      <button class="search__submit" type="submit" aria-label="Search properties"><img src="assets/magnifying-glass.svg" width="30" height="30" alt=""></button>
+      <div class="finder__panel">
+        <div class="finder__chips" aria-label="Quick filters">
+          <button type="button" class="finder__chip" aria-pressed="false">Villa<span aria-hidden="true">+</span></button>
+          <button type="button" class="finder__chip" aria-pressed="false">Apartment<span aria-hidden="true">+</span></button>
+          <button type="button" class="finder__chip" aria-pressed="false">Penthouse<span aria-hidden="true">+</span></button>
+          <button type="button" class="finder__chip" aria-pressed="false">Sea view<span aria-hidden="true">+</span></button>
+          <button type="button" class="finder__chip" aria-pressed="false">Pool<span aria-hidden="true">+</span></button>
+          <button type="button" class="finder__chip" aria-pressed="false">Off-plan<span aria-hidden="true">+</span></button>
+        </div>
+        <div class="finder__row">
+          <label class="finder__field finder__field--grow">
+            <span class="sr-only">Search</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input type="search" name="q" placeholder="City, area or development" autocomplete="off">
+          </label>
+          <label class="finder__field">
+            <span class="sr-only">Country</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            <select name="location">
+              <option value="">Any country</option>
+              <optgroup label="Europe"><option>Bulgaria</option><option>Croatia</option><option>Cyprus</option><option>Georgia</option><option>Greece</option><option>Montenegro</option><option>Spain</option><option>Turkey</option><option>United Kingdom</option></optgroup>
+              <optgroup label="Middle East &amp; Africa"><option>Egypt</option><option>Oman</option><option>Qatar</option><option>UAE</option></optgroup>
+              <optgroup label="Asia &amp; Pacific"><option>Indonesia</option><option>Cambodia</option><option>Maldives</option><option>New Zealand</option><option>Philippines</option><option>Thailand</option></optgroup>
+              <optgroup label="Americas"><option>Florida</option><option>Mexico</option></optgroup>
+            </select>
+          </label>
+          <label class="finder__field">
+            <span class="sr-only">Budget</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14.5h2"/></svg>
+            <select name="price">
+              <option value="">Any budget</option><option>Up to $150,000</option><option>$150,000 – $300,000</option><option>$300,000 – $600,000</option><option>$600,000 – $1,000,000</option><option>$1,000,000+</option>
+            </select>
+          </label>
+          <button class="finder__submit" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Search</button>
+        </div>
+      </div>
     </form>
   </div>
 </section>
@@ -149,17 +184,18 @@
   <div class="wrap">
     <div class="sec-head">
       <div>
+        <p class="kicker">Destinations</p>
         <h2>Find the destination for you</h2>
         <p class="sec-head__sub">The markets our buyers search most, and the local partners who know them best.</p>
       </div>
     </div>
     <div class="dest-grid">
-      <a href="#" class="dest dest--spain"><img src="assets/demo/loc-spain.jpg" alt="" loading="lazy"><em>Europe</em><span><b>Spain</b><small>1,860 listings</small></span></a>
-      <a href="#" class="dest dest--bali dest--big"><img src="assets/demo/loc-bali.jpg" alt="" loading="lazy"><em>Asia &amp; Pacific</em><span><b>Bali</b><small>2,410 listings</small></span></a>
-      <a href="#" class="dest dest--thailand dest--big"><img src="assets/demo/loc-thailand.jpg" alt="" loading="lazy" style="object-position: center 65%"><em>Asia &amp; Pacific</em><span><b>Thailand</b><small>1,980 listings</small></span></a>
-      <a href="#" class="dest dest--greece"><img src="assets/demo/loc-greece.jpg" alt="" loading="lazy"><em>Europe</em><span><b>Greece</b><small>940 listings</small></span></a>
-      <a href="#" class="dest dest--uae"><img src="assets/demo/loc-uae.jpg" alt="" loading="lazy"><em>Middle East</em><span><b>UAE</b><small>1,320 listings</small></span></a>
-      <a href="#" class="dest dest--portugal dest--big"><img src="assets/demo/loc-portugal.jpg" alt="" loading="lazy"><em>Europe</em><span><b>Portugal</b><small>1,150 listings</small></span></a>
+      <a href="#" class="dest dest--spain"><img src="assets/demo/loc-spain.jpg" alt="" loading="lazy"><span><b>Spain</b><small>1,860 listings</small></span></a>
+      <a href="#" class="dest dest--bali dest--big"><img src="assets/demo/loc-bali.jpg" alt="" loading="lazy"><span><b>Bali</b><small>2,410 listings</small></span></a>
+      <a href="#" class="dest dest--thailand dest--big"><img src="assets/demo/loc-thailand.jpg" alt="" loading="lazy" style="object-position: center 65%"><span><b>Thailand</b><small>1,980 listings</small></span></a>
+      <a href="#" class="dest dest--greece"><img src="assets/demo/loc-greece.jpg" alt="" loading="lazy"><span><b>Greece</b><small>940 listings</small></span></a>
+      <a href="#" class="dest dest--uae"><img src="assets/demo/loc-uae.jpg" alt="" loading="lazy"><span><b>UAE</b><small>1,320 listings</small></span></a>
+      <a href="#" class="dest dest--portugal dest--big"><img src="assets/demo/loc-portugal.jpg" alt="" loading="lazy"><span><b>Portugal</b><small>1,150 listings</small></span></a>
     </div>
     <a href="#" class="pill pill--navy">Search all destinations <span aria-hidden="true">→</span></a>
   </div>
@@ -170,6 +206,7 @@
   <div class="wrap">
     <div class="sec-head">
       <div>
+        <p class="kicker">Just listed</p>
         <h2>New on IPA</h2>
         <p class="sec-head__sub">Be first to see new international listings, straight from our partner developers and agents.</p>
       </div>
@@ -177,11 +214,11 @@
     </div>
     <div class="cards">
       <a href="#" class="card">
-        <div class="card__img"><img src="assets/listing-2.jpg" alt="" loading="lazy"><span class="tags"><b>New to IPA</b><i>Villa</i></span></div>
+        <div class="card__img"><img src="assets/listing-2.jpg" alt="" loading="lazy"><span class="tags"><i>Villa</i></span></div>
         <div class="card__body"><p class="card__price">$249,000</p><p class="card__meta">2 beds · 2 baths · 140 m²</p><p class="card__loc">Ubud, Bali, Indonesia</p></div>
       </a>
       <a href="#" class="card">
-        <div class="card__img"><img src="assets/listing-1.jpg" alt="" loading="lazy"><span class="tags"><b>New to IPA</b><i>Apartment</i></span></div>
+        <div class="card__img"><img src="assets/listing-1.jpg" alt="" loading="lazy"><span class="tags"><i>Apartment</i></span></div>
         <div class="card__body"><p class="card__price">$154,547</p><p class="card__meta">1 bed · 1 bath · 29.8 m²</p><p class="card__loc">Batumi, Georgia</p></div>
       </a>
       <div class="card card--promo">
@@ -191,15 +228,15 @@
         <small>Free property alerts by destination. Unsubscribe any time.</small>
       </div>
       <a href="#" class="card">
-        <div class="card__img"><img src="assets/demo/spot-1.jpg" alt="" loading="lazy"><span class="tags"><b>New to IPA</b><i>Off-plan</i></span></div>
+        <div class="card__img"><img src="assets/demo/spot-1.jpg" alt="" loading="lazy"><span class="tags"><i>Off-plan</i></span></div>
         <div class="card__body"><p class="card__price">$675,000</p><p class="card__meta">3 beds · 3 baths · 280 m²</p><p class="card__loc">Marbella, Costa del Sol, Spain</p></div>
       </a>
       <a href="#" class="card">
-        <div class="card__img"><img src="assets/listing-3.jpg" alt="" loading="lazy"><span class="tags"><b>New to IPA</b><i>Hotel</i></span></div>
+        <div class="card__img"><img src="assets/listing-3.jpg" alt="" loading="lazy"><span class="tags"><i>Hotel</i></span></div>
         <div class="card__body"><p class="card__price">$200,922</p><p class="card__meta">1 bed · 1 bath · 37.9 m²</p><p class="card__loc">Batumi, Georgia</p></div>
       </a>
       <a href="#" class="card">
-        <div class="card__img"><img src="assets/demo/spot-2.jpg" alt="" loading="lazy"><span class="tags"><b>New to IPA</b><i>Resale</i></span></div>
+        <div class="card__img"><img src="assets/demo/spot-2.jpg" alt="" loading="lazy"><span class="tags"><i>Resale</i></span></div>
         <div class="card__body"><p class="card__price">$410,000</p><p class="card__meta">3 beds · 3 baths · 210 m²</p><p class="card__loc">Limassol, Cyprus</p></div>
       </a>
     </div>
@@ -298,6 +335,7 @@
   <div class="wrap">
     <div class="sec-head">
       <div>
+        <p class="kicker">Services</p>
         <h2>Services for overseas buyers</h2>
         <p class="sec-head__sub">Expert help with residency, legal, money and more, from partners we trust.</p>
       </div>
@@ -374,6 +412,7 @@
   <div class="wrap">
     <div class="sec-head">
       <div>
+        <p class="kicker">Journal</p>
         <h2>Latest insights</h2>
         <p class="sec-head__sub">Guides, market news and advice for buying property abroad.</p>
       </div>
@@ -441,6 +480,6 @@
 </footer>
 
 <script src="script.js?v=3"></script>
-<script src="demo.js?v=15"></script>
+<script src="demo.js?v=17"></script>
 </body>
 </html>
